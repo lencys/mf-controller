@@ -1,0 +1,59 @@
+.module-name, .branch, .branch > span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.module-name { margin-left: -5px; }
+.module-name .icon-button { width: 25px; height: 25px; }
+.favorite[aria-pressed="true"] svg { fill: #ffce16; stroke: #ad7a00; }
+:host([data-theme="dark"]) .favorite[aria-pressed="true"] svg { stroke: #ffce16; }
+.module-name .module-link {
+    display: block;
+    text-align: left;
+}
+.module-name .module-link, .branch code { overflow: hidden; text-overflow: ellipsis; }
+.actions [data-runner-action="start-enable"] { color: var(--accent); }
+.git-actions { display: flex; gap: 5px; }
+.branch { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.branch > span { min-width: 0; max-width: 136px; }
+.branch code { min-width: 34px; }
+.branch .icon-button { width: 25px; height: 25px; margin-left: auto; }
+.branch .incoming { color: var(--accent); }
+:is([data-git-update], #git-update-all) { color: #389fd6; }
+:host([data-theme="dark"]) :is([data-git-update], #git-update-all) { color: #3592c4; }
+.module-name [data-runner-action="open"] svg, .branch svg { width: 14px; height: 14px; }
+.branch small { color: var(--warning); }
+.branch small::before { content: ""; display: inline-block; width: 6px; height: 6px; background: currentColor; border-radius: 50%; margin-right: 3px; vertical-align: 1px; }
+#git-confirm p { color: var(--muted); margin: 10px 0 18px; }
+dialog.modules:has(#git-feedback:not([hidden]) details[open]) {
+    margin-top: var(--git-top);
+    max-height: calc(100dvh - var(--git-top) - 16px);
+}
+#git-feedback {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: -4px 0 12px;
+    padding: 5px 10px;
+    background: var(--subtle);
+    border-radius: 8px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+#git-feedback button { margin-left: auto; }
+#git-feedback > span, #git-feedback summary { padding-block: 6px; line-height: 17px; }
+#git-feedback details { flex: 1; min-width: 0; }
+#git-feedback summary { display: flex; align-items: center; gap: 4px; cursor: pointer; color: var(--accent); list-style: none; }
+#git-feedback summary::-webkit-details-marker { display: none; }
+#git-feedback details[open] summary svg { transform: rotate(180deg); }
+#git-feedback ul { margin: 2px 0 6px; list-style: none; padding-left: 20px; max-height: 16dvh; overflow: auto; line-height: 1.8; }
+
+@media (min-width: 576px) {
+    .has-bridge .module-link { max-width: 186px; }
+    .has-bridge td.url { max-width: 210px; }
+    .has-bridge th, .has-bridge td { padding-inline: 9px; }
+}
+@media (max-width: 575px) {
+    .has-bridge td.git { grid-column: 1 / -1; grid-row: 3; }
+    .branch > span { max-width: 100%; }
+}

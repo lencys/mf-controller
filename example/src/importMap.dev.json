@@ -1,0 +1,6 @@
+{
+    "imports": {
+        "@demo/notes": "/local/notes.js",
+        "mfe-parcels": "/local/parcels.js"
+    }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MF Controller · Ukážka</title>
+    <style>
+        body { margin: 0; background: #f5f7fb; color: #16263d; font: 16px/1.6 system-ui, sans-serif; }
+        main { margin: 9vh auto 300px; max-width: 700px; padding: 0 24px; }
+        small { font-weight: 650; color: #12615e; letter-spacing: .12em; }
+        h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; letter-spacing: -.04em; margin: 10px 0 18px; }
+        p { color: #465872; max-width: 590px; }
+        dl { background: white; border: 1px solid #dfe5ec; border-radius: 14px; margin: 32px 0; }
+        dl div { padding: 20px 24px; }
+        dl div + div { border-top: 1px solid #e6ebf0; }
+        dt { font-weight: 650; }
+        dd { margin: 4px 0 0; font: 14px/1.6 ui-monospace, monospace; overflow-wrap: anywhere; color: #495d7b; }
+        dd.local { color: #007562; }
+    </style>
+</head>
+<body>
+    <main>
+        <small>MF CONTROLLER</small>
+        <h1>Odkiaľ sa načítali moduly?</h1>
+        <p>V paneli vyber <strong>Pridať všetky</strong> a obnov stránku. Pri oboch moduloch uvidíš cestu
+            <code>/local/</code>. Tlačidlom <strong>Zmazať všetky</strong> vrátiš pôvodné adresy po ďalšom obnovení.</p>
+        <dl>
+            <div><dt>@demo/notes</dt><dd>Načítavam…</dd></div>
+            <div><dt>mfe-parcels</dt><dd>Načítavam…</dd></div>
+        </dl>
+        <p>Ak chceš zmeniť jeden modul, otvor <strong>Spravovať moduly</strong>
+            a klikni na názov modulu. Ukážka beží lokálne bez pripojenia k bridge.</p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
