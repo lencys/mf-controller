@@ -2,11 +2,13 @@
 
 Run one microfrontend locally and load the rest from your deployed app. MF Controller is a Vite plugin that overrides URLs in the browser’s native import map.
 
-<img src="https://cdn.jsdelivr.net/npm/mf-controller@0.3.1/docs/light.png" alt="MF Controller in light mode" width="360"> <img src="https://cdn.jsdelivr.net/npm/mf-controller@0.3.1/docs/dark.png" alt="MF Controller in dark mode" width="360">
+<img src="https://raw.githubusercontent.com/lencys/mf-controller/main/docs/light.png" alt="MF Controller in light mode" width="360"> <img src="https://raw.githubusercontent.com/lencys/mf-controller/main/docs/dark.png" alt="MF Controller in dark mode" width="360">
+
+[npm](https://www.npmjs.com/package/mf-controller) · [GitHub](https://github.com/lencys/mf-controller) · [MIT license](https://github.com/lencys/mf-controller/blob/main/LICENSE)
 
 ## Quick start
 
-Requires Vite 6, 7 or 8 and Node.js `^20.19.0 || >=22.12.0`.
+The host app needs Vite 6, 7 or 8 and Node.js `^20.19.0 || >=22.12.0`. Individual microfrontends can use any build tool that serves browser-ready ES modules at the URLs in the import map.
 
 ```sh
 npm install -D mf-controller
@@ -62,7 +64,16 @@ The panel builds the import map at page load. Click **Reload** to apply pending 
 | Apply the whole development map | **Add all**. This replaces custom URLs for matching names. |
 | Toggle or delete saved overrides | **All** toggles them. **Remove all** deletes them from the current storage. |
 
-Star a module to pin it. Press `Ctrl + Shift + .` to minimize or restore the panel. **Settings** lets you change the shortcut, corner, theme and language (English, Slovak, Czech or German). **Auto** follows the page theme, then the system preference.
+Star a module to pin it to the top of the list.
+
+## Settings
+
+Press `Ctrl + Shift + .` to minimize or restore the panel. In **Settings**, you can change the shortcut, panel position, theme and language (English, Slovak, Czech or German). **Auto** follows the page theme, then the system preference.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lencys/mf-controller/main/docs/dialogs/settings-dark.png">
+  <img src="https://raw.githubusercontent.com/lencys/mf-controller/main/docs/dialogs/settings.png" alt="Settings with IntelliJ IDEA selected, Git information and Testing enabled" width="518">
+</picture>
 
 ## Local bridge
 
@@ -72,7 +83,14 @@ To control local dev servers from the panel, replace `mfController({ bridge: fal
 npx mf-controller bridge
 ```
 
-In **Open controls**, paste the terminal’s token into **Bridge token** and click **Connect**. The bridge listens on `127.0.0.1:4873` by default. Allow only trusted origins. Keep the token out of source control and HTML.
+Click **Open controls** to open the **Microfrontends** dialog. Paste the token from the terminal into **Bridge token** and click **Connect**. The bridge listens on `127.0.0.1:4873` by default. Allow only trusted origins. Keep the token out of source control and HTML.
+
+To see all six columns, enable **Git information** and **Testing** in **Settings**. Testing requires Playwright in at least one module.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lencys/mf-controller/main/docs/dialogs/microfrontends-dark.png">
+  <img src="https://raw.githubusercontent.com/lencys/mf-controller/main/docs/dialogs/microfrontends.png" alt="Microfrontends showing Module, Override, Override URL, Dev server, Git and Testing for six example projects" width="1088">
+</picture>
 
 Use a local HTTP(S) URL with `localhost` or `127.0.0.1` and an explicit, non-default port. The bridge infers the project folder from a `-mf` directory in the deployed URL or from the module name (`@demo/notes` → `../notes`). Override it with `paths`.
 
