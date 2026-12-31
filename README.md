@@ -1,10 +1,12 @@
 # MF Controller
 
+[npm](https://www.npmjs.com/package/mf-controller) · [GitHub](https://github.com/lencys/mf-controller) · [MIT license](https://github.com/lencys/mf-controller/blob/main/LICENSE)
+
 Run one microfrontend locally and load the rest from your deployed app. MF Controller is a Vite plugin that overrides URLs in the browser’s native import map.
 
-<img src="https://raw.githubusercontent.com/lencys/mf-controller/main/docs/light.png" alt="MF Controller in light mode" width="360"> <img src="https://raw.githubusercontent.com/lencys/mf-controller/main/docs/dark.png" alt="MF Controller in dark mode" width="360">
+![Choose an IDE, minimize and restore the panel, pin Notes, check Git and Playwright, then start Notes locally](https://raw.githubusercontent.com/lencys/mf-controller/main/docs/mf-controller.gif)
 
-[npm](https://www.npmjs.com/package/mf-controller) · [GitHub](https://github.com/lencys/mf-controller) · [MIT license](https://github.com/lencys/mf-controller/blob/main/LICENSE)
+The demo uses five sample projects and a simulated [local bridge](#local-bridge). In the last step, **Start and enable** switches `@demo/notes` from the CDN to `localhost:4217`.
 
 ## Quick start
 
@@ -65,6 +67,8 @@ The panel builds the import map at page load. Click **Reload** to apply pending 
 | Toggle or delete saved overrides | **All** toggles them. **Remove all** deletes them from the current storage. |
 
 Star a module to pin it to the top of the list.
+
+<img src="https://raw.githubusercontent.com/lencys/mf-controller/main/docs/light.png" alt="MF Controller in light mode" width="360"> <img src="https://raw.githubusercontent.com/lencys/mf-controller/main/docs/dark.png" alt="MF Controller in dark mode" width="360">
 
 ## Settings
 
